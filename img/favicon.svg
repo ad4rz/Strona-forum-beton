@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Ikona karty: grafitowy kwadrat z literą F w kolorach logo (grafit/żółty) -->
+  <rect width="32" height="32" fill="#303030"/>
+  <path d="M9 7h15v4H13v3h9v4h-9v7H9z" fill="#ECECE8"/>
+  <rect x="13" y="22" width="11" height="3" fill="#F2C82A"/>
+</svg>
