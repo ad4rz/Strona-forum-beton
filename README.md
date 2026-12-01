@@ -17,16 +17,6 @@ Statyczna strona wizytówka firmy produkującej betonowe donice i elementy ogrod
 - **SEO lokalne** – dane strukturalne `LocalBusiness` (Schema.org), znaczniki `geo.*`, Open Graph i Twitter Card, `robots.txt`, opisy zdjęć (`alt`) i semantyczny HTML.
 - **Wydajność i prywatność** – czcionka Archivo hostowana lokalnie (bez zapytań do Google Fonts), zdjęcia w WebP, preload kluczowych zasobów.
 
-## Uruchomienie
-
-Strona nie wymaga serwera ani instalacji. Otwórz `index.html` w przeglądarce.
-
-Aby sprawdzić ją w warunkach zbliżonych do produkcyjnych, możesz uruchomić prosty serwer lokalny:
-
-```bash
-python -m http.server 8000   # następnie: http://localhost:8000
-```
-
 ## Struktura projektu
 
 ```
@@ -46,39 +36,6 @@ python -m http.server 8000   # następnie: http://localhost:8000
 ├── fonts/                  # czcionka Archivo (wraz z licencją)
 └── robots.txt
 ```
-
-## Jak dodać produkt
-
-1. Wrzuć zdjęcia do `img/produkty/`. Najlepiej WebP lub JPG, do ok. 1400 px szerokości, na jasnym, jednolitym tle (strona wtapia je w kolor panelu).
-2. W `js/products-data.js` skopiuj blok istniejącego produktu na koniec listy `FORUM_PRODUCTS` (pamiętaj o przecinku) i zmień dane:
-
-```js
-{
-  id: "donica-30x100x50",              // unikalny, małe litery, bez spacji
-  name: "Donica betonowa",
-  size: "30 × 100 × 50 cm",            // opcjonalne
-  description: "Krótki opis produktu.",
-  specs: [["Materiał", "beton"]],      // opcjonalne: tabela w oknie produktu
-  images: [                            // pierwsze = główne, drugie = po najechaniu
-    { src: "img/produkty/donica-glowna.webp", alt: "Opis dla czytników ekranu" }
-  ]
-}
-```
-
-3. Gotowe – karta pojawi się w siatce automatycznie.
-
-## Zmiana danych kontaktowych
-
-- Telefony i e-mail w oknie produktu oraz w ostatniej karcie: `js/products-data.js` (`FORUM_CONTACT`).
-- Nagłówek, hero, sekcja Kontakt i dane dla wyszukiwarek: `index.html`.
-
-## Publikacja
-
-Wgraj cały folder na dowolny hosting statyczny (np. home.pl, nazwa.pl, Netlify, GitHub Pages). Po wdrożeniu na domenę:
-
-1. W `<head>` pliku `index.html` odkomentuj blok `canonical` / `og:url` / `og:image` i wpisz pełny adres strony (z `https://`).
-2. Gdy będzie znany adres firmy, dopisz w danych `LocalBusiness` pola `address` i `geo` oraz załóż wizytówkę w Google Moja Firma. To najmocniejszy sygnał dla lokalnego SEO.
-3. Nową miejscowość dopisz w sekcji „Gdzie działamy” (`index.html`) i w `areaServed`.
 
 ## Licencje
 
